@@ -19,3 +19,19 @@ The main goal is to combine an overall understanding of open public datasets, da
 | `online_retail.csv` | **Online Retail** | [UCI ML Repository (ID 352)](https://uci.edu) | Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. https://doi.org |
 | `online_shoppers.csv` | **Online Shoppers Purchasing Intention** | [UCI ML Repository (ID 468)](https://uci.edu) | Sakar, C., & Kastro, Y. (2018). *Online Shoppers Purchasing Intention Dataset* [Dataset]. UCI Machine Learning Repository. https://doi.org |
 | `telco_customer_churn.csv` | **Telco Customer Churn** | [IBM Sample Data (GitHub)](https://github.com) | IBM Corporation. (2018). *Telco Customer Churn* [Dataset]. IBM Sample Data Sets / Watson Analytics Community. |
+
+---
+
+Some example output from the notebooks to understand each analysis dataset, study and modelling approach applied. In some cases like explained to explore and learn the approaches, some simulations were introduced as datasets to be used.
+
+### Example mixture mix modelling (MMM)
+<img width="1908" height="443" alt="image" src="https://github.com/user-attachments/assets/32351c9e-428f-4f61-baa5-f81f81a4269b" />
+
+Case simulated data:
+<img width="1668" height="443" alt="image" src="https://github.com/user-attachments/assets/6e1c8389-0476-40ca-927a-013b31191e75" />
+
+### Lead score
+<img width="1909" height="443" alt="image" src="https://github.com/user-attachments/assets/94f3d7c0-6ca0-48c8-9e02-54cc573c3d6a" />
+
+### Email campaign
+<img width="1308" height="443" alt="image" src="https://github.com/user-attachments/assets/dc1c6b2b-def6-460c-a31b-3ee1d4a821b8" />
