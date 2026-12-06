@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Marketing analytics applications</title>
+<style>
+:root{--navy:#13233F;--teal:#10748A;--teal-tint:#E5F3F6;--slate:#4F5F74;--gray-50:#F4F6F8;--gray-100:#EBEEF2;--gray-150:#E3E7EC;--gray-200:#D6DCE3;--white:#FFFFFF;--ink:#1F2933;--ink-body:#4A5562;--ink-muted:#5E6977;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink-body);font:16px/24px var(--sans)}
+a{color:var(--teal)}a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}b{color:var(--ink)}
+code{font-family:var(--mono);font-size:14px;color:var(--ink);background:var(--gray-100);padding:1px 6px;border-radius:4px}
+.bar{display:flex;align-items:baseline;gap:8px;padding:16px 64px;border-bottom:1px solid var(--gray-200)}
+.bar .brand{font-family:var(--serif);font-size:20px;color:var(--navy)}.bar .sp{flex:1}.bar .cls{font-size:12px;color:var(--ink-muted)}
+.wrap{display:flex;gap:48px;max-width:1312px;margin:0 auto;padding:40px 64px 72px}
+nav.toc{flex:none;width:200px;position:sticky;top:24px;align-self:flex-start;font-size:14px;line-height:20px}
+nav.toc a{display:block;padding:5px 0;color:var(--ink-muted);text-decoration:none}nav.toc a:hover,nav.toc a.on{color:var(--ink);font-weight:700}
+article{flex:1;max-width:880px;min-width:0}
+.eyebrow,.label{margin:0;font-size:12px;line-height:16px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.eyebrow{color:var(--teal)}.label{color:var(--slate)}
+h1{font-family:var(--serif);font-weight:400;font-size:32px;line-height:40px;color:var(--navy);margin:8px 0 12px}
+h2{font-family:var(--serif);font-weight:400;font-size:24px;line-height:32px;color:var(--navy);margin:48px 0 12px;scroll-margin-top:24px}
+h3{font-size:16px;line-height:24px;color:var(--ink);margin:24px 0 4px}
+p{margin:8px 0}
+.meta{font-size:14px;line-height:20px;color:var(--ink-muted);padding-bottom:16px;border-bottom:.75px solid var(--gray-200);margin:0 0 24px}
+.caption{font-size:12px;line-height:16px;color:var(--ink-muted)}
+ul.sq{list-style:none;padding:0;margin:8px 0 0}ul.sq li{position:relative;padding-left:18px;margin:4px 0}
+ul.sq li::before{content:"■";position:absolute;left:0;top:0;color:var(--slate);font-size:10px}
+.summary{background:var(--gray-50);border-radius:12px;padding:20px 24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.card{background:var(--white);border-radius:12px;padding:16px}
+.card.hi{background:var(--teal-tint)}
+.kpi{font-family:var(--serif);font-size:32px;line-height:38px;color:var(--navy);margin:6px 0 2px}
+.card .sm{font-size:14px;line-height:20px;margin:2px 0}
+.tbl{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:20px}
+th{text-align:left;color:var(--slate);font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-bottom:2px solid var(--navy);vertical-align:bottom}
+td{padding:6px 10px;border-bottom:.75px solid var(--gray-200);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.rh{color:var(--ink);font-weight:700}td.best{color:var(--navy);font-weight:700}tr.hi td{background:var(--teal-tint)}
+.cell{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.track{width:90px;height:8px;background:var(--gray-100);flex:none}.fill{display:block;height:8px}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.gallery.three{grid-template-columns:repeat(3,1fr)}
+.gallery figure{margin:0;background:var(--gray-50);border-radius:12px;padding:8px}
+.gallery img{display:block;width:100%;height:auto;border-radius:8px;background:var(--white)}
+.gallery figcaption{font-size:12px;line-height:16px;color:var(--ink-muted);margin:6px 2px 0}
+.tag{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border-radius:8px;background:var(--gray-150);color:var(--ink);margin:4px 6px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.panel{background:var(--gray-50);border-radius:12px;padding:16px 20px;font-size:14px;line-height:20px}
+.panel h3{margin-top:0}
+footer{margin-top:48px;padding-top:12px;border-top:.75px solid var(--gray-200);font-size:12px;line-height:16px;color:var(--ink-muted)}
+@media (max-width:1100px){nav.toc{display:none}.wrap{padding:32px 40px 64px}}
+@media (max-width:768px){.bar,.wrap{padding-left:16px;padding-right:16px}.cards,.gallery,.gallery.three,.two{grid-template-columns:1fr}h1{font-size:26px;line-height:34px}}
+@media print{@page{size:letter;margin:1in}.bar,nav.toc{display:none}.wrap{padding:0}figure,table,.summary,.panel{break-inside:avoid}}
+
+.res{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:var(--navy);font-weight:700}
+.no{color:var(--ink-muted)}
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.qa .panel p{margin:4px 0}
+ol.refs{padding-left:22px;font-size:14px;line-height:20px}ol.refs li{margin:6px 0}
+.figwide{margin-top:12px;background:var(--gray-50);border-radius:12px;padding:8px}
+.figwide img{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.figwide figcaption{font-size:12px;line-height:16px;color:var(--ink-muted);margin:6px 2px 0}
+@media (max-width:768px){.qa{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar"><span class="brand">Marketing analytics applications</span><span class="sp"></span><span class="cls"><a href="https://mishagk.github.io/Mijail-Portfolio-Experiments/">Back to portfolio</a> · Personal learning project</span></header>
+<div class="wrap">
+<nav class="toc" aria-label="Contents"><a href="#summary">Summary</a><a href="#s1">1. Three families</a><a href="#s2">2. Techniques covered</a><a href="#s3">3. Notebook outputs</a><a href="#s4">4. Data and references</a></nav>
+<article>
+<p class="eyebrow">Marketing analytics · Methods reference</p>
+<h1>Nine marketing analytics techniques applied end to end, from funnels to marketing mix models</h1>
+<p class="meta"><b>Notebooks:</b> 9 · <b>Methods:</b> KPIs, cohorts, classification, A/B testing, uplift, MMM · <b>Data:</b> public datasets · <b>Language:</b> Python</p>
+
+<section class="summary" id="summary">
+  <p class="label">Summary</p>
+  <p style="margin-top:4px">Nine common marketing analytics techniques applied end to end on public data, from metric definitions to predictive models and experiments.</p>
+  <div class="cards">
+    <div class="card"><p class="label">Techniques</p><p class="kpi">9</p><p class="sm">descriptive, predictive and causal</p></div>
+    <div class="card"><p class="label">Public datasets</p><p class="kpi">6</p><p class="sm">e-commerce, banking, email and advertising</p></div>
+    <div class="card hi"><p class="label">Focus</p><p class="kpi">Method</p><p class="sm">validation design, baselines and assumption checks</p></div>
+  </div>
+  <ul class="sq">
+    <li><b>The right tool for each question:</b> descriptive, predictive or causal.</li>
+    <li><b>Every model faces a simple baseline</b> and is tested on data from a later period.</li>
+    <li><b>Same structure throughout:</b> question, data, method, checks, interpretation, limitations.</li>
+  </ul>
+</section>
+
+<h2 id="s1">1. Three families of techniques</h2>
+<div class="cards"><div class="card" style="background:var(--gray-50)"><p class="label">Descriptive · 01 · 02 · 03</p><p class="sm" style="margin-top:6px">Funnels, KPIs and cohorts that define the metrics everything else depends on.</p></div><div class="card" style="background:var(--gray-50)"><p class="label">Predictive · 04 · 05 · 06</p><p class="sm" style="margin-top:6px">Models that rank leads and customers, always compared with a simple rule and tested on later data.</p></div><div class="card" style="background:var(--gray-50)"><p class="label">Causal · 07 · 08 · 09</p><p class="sm" style="margin-top:6px">Experiments, uplift and mix models that measure what a campaign or channel actually causes.</p></div></div>
+
+<h2 id="s2">2. Techniques covered</h2>
+<div class="tbl"><table>
+  <thead><tr><th>#</th><th>Technique</th><th>Problem it solves</th><th>Checks applied</th><th>Tools</th></tr></thead>
+  <tbody><tr><td class="rh"><a data-nb="en/M01_web_funnel_and_conversion_rate.ipynb" href="en/M01_web_funnel_and_conversion_rate.ipynb">01</a></td><td><b>Funnel and conversion analysis</b></td><td>Find where users drop off and compare segments</td><td>Confidence intervals for rates, z-test, chi-square test</td><td><span class="caption">statsmodels, scipy</span></td></tr><tr><td class="rh"><a data-nb="en/M02_marketing_kpis_cac_roas_ltv.ipynb" href="en/M02_marketing_kpis_cac_roas_ltv.ipynb">02</a></td><td><b>CAC, LTV and payback by cohort</b></td><td>Decide how much to spend to acquire a customer</td><td>Complete periods only, same horizon per cohort, sensitivity grid</td><td><span class="caption">pandas, seaborn</span></td></tr><tr><td class="rh"><a data-nb="en/M03_retention_cohorts_and_churn_rate.ipynb" href="en/M03_retention_cohorts_and_churn_rate.ipynb">03</a></td><td><b>Cohort retention and churn definition</b></td><td>Define "churned" from real purchase gaps</td><td>Incomplete cohorts removed, gap quantiles</td><td><span class="caption">pandas, seaborn</span></td></tr><tr><td class="rh"><a data-nb="en/M04_lead_scoring_cold_warm_hot.ipynb" href="en/M04_lead_scoring_cold_warm_hot.ipynb">04</a></td><td><b>Lead scoring with monthly retraining</b></td><td>Rank leads when behaviour changes over time</td><td>Rolling time-based validation, ROC-AUC per month, lift by tier</td><td><span class="caption">scikit-learn</span></td></tr><tr><td class="rh"><a data-nb="en/M05_churn_prediction.ipynb" href="en/M05_churn_prediction.ipynb">05</a></td><td><b>Churn prediction with customer snapshots</b></td><td>Rank customers by risk of leaving</td><td>Out-of-time test, simple-rule baseline, permutation importance</td><td><span class="caption">scikit-learn</span></td></tr><tr><td class="rh"><a data-nb="en/M06_ltv_prediction_next_90_days.ipynb" href="en/M06_ltv_prediction_next_90_days.ipynb">06</a></td><td><b>Short-term customer value prediction</b></td><td>Rank customers by future revenue</td><td>Baseline "next = last period", MAE and top-20% capture</td><td><span class="caption">scikit-learn</span></td></tr><tr><td class="rh"><a data-nb="en/M07_ab_testing_email_campaign.ipynb" href="en/M07_ab_testing_email_campaign.ipynb">07</a></td><td><b>A/B test with several variants</b></td><td>Measure which campaign causes more response</td><td>Sample-size plan, SRM check, balance, Holm correction</td><td><span class="caption">statsmodels, scipy</span></td></tr><tr><td class="rh"><a data-nb="en/M08_uplift_modeling_who_to_target.ipynb" href="en/M08_uplift_modeling_who_to_target.ipynb">08</a></td><td><b>Uplift modeling</b></td><td>Target only customers whose behaviour changes because of the contact</td><td>Qini curve on validation, real lift by group on test</td><td><span class="caption">scikit-learn, scikit-uplift</span></td></tr><tr><td class="rh"><a data-nb="en/M09_marketing_mix_modeling_mmm_from_zero.ipynb" href="en/M09_marketing_mix_modeling_mmm_from_zero.ipynb">09</a></td><td><b>Marketing mix modeling (MMM)</b></td><td>Split a budget across channels</td><td>Saturation curves, cross-validation, reverse-causality check</td><td><span class="caption">statsmodels, scipy</span></td></tr></tbody>
+</table></div>
+
+<h2 id="s3">3. Notebook outputs</h2>
+<p class="caption">Charts produced by each notebook. They illustrate the method on public data.</p>
+<div class="gallery">
+  <figure><img src="en/outputs/01_web_funnel_and_conversion_rate.png" alt="01 · Funnel and conversion analysis" loading="lazy"><figcaption>01 · Funnel and conversion analysis</figcaption></figure><figure><img src="en/outputs/02_marketing_kpis_cac_roas_ltv.png" alt="02 · CAC, LTV and payback by cohort" loading="lazy"><figcaption>02 · CAC, LTV and payback by cohort</figcaption></figure><figure><img src="en/outputs/03_retention_cohorts_and_churn_rate.png" alt="03 · Cohort retention and churn definition" loading="lazy"><figcaption>03 · Cohort retention and churn definition</figcaption></figure><figure><img src="en/outputs/04_lead_scoring_cold_warm_hot.png" alt="04 · Lead scoring with monthly retraining" loading="lazy"><figcaption>04 · Lead scoring with monthly retraining</figcaption></figure><figure><img src="en/outputs/05_churn_prediction.png" alt="05 · Churn prediction with customer snapshots" loading="lazy"><figcaption>05 · Churn prediction with customer snapshots</figcaption></figure><figure><img src="en/outputs/06_ltv_prediction_next_90_days.png" alt="06 · Short-term customer value prediction" loading="lazy"><figcaption>06 · Short-term customer value prediction</figcaption></figure><figure><img src="en/outputs/07_ab_testing_email_campaign.png" alt="07 · A/B test with several variants" loading="lazy"><figcaption>07 · A/B test with several variants</figcaption></figure><figure><img src="en/outputs/08_uplift_modeling_who_to_target.png" alt="08 · Uplift modeling" loading="lazy"><figcaption>08 · Uplift modeling</figcaption></figure><figure><img src="en/outputs/09_marketing_mix_modeling_mmm_from_zero.png" alt="09 · Marketing mix modeling (MMM)" loading="lazy"><figcaption>09 · Marketing mix modeling (MMM)</figcaption></figure>
+</div>
+
+<h2 id="s4">4. Data and references</h2>
+<p class="caption">Public datasets, used only to illustrate each technique.</p>
+<ol class="refs">
+  <li>Sakar, C., &amp; Kastro, Y. (2018). <i>Online Shoppers Purchasing Intention</i> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5F88Q">doi.org/10.24432/C5F88Q</a> · Notebook 01</li>
+  <li>Chen, D. (2015). <i>Online Retail</i> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5BW33">doi.org/10.24432/C5BW33</a> · Notebooks 02, 03, 05, 06</li>
+  <li>Moro, S., Rita, P., &amp; Cortez, P. (2014). <i>Bank Marketing</i> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5K306">doi.org/10.24432/C5K306</a> · Notebook 04</li>
+  <li>Hillstrom, K. (2008). <i>The MineThatData E-Mail Analytics and Data Mining Challenge</i> [Dataset]. MineThatData. · Notebooks 07, 08</li>
+  <li>James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2013). <i>An Introduction to Statistical Learning</i> (Advertising data). Springer. · Notebook 09</li>
+  <li>Palda, K. S. (1964). <i>The Measurement of Cumulative Advertising Effects</i> (Lydia Pinkham data). Prentice-Hall. · Notebook 09</li>
+</ol>
+<p class="caption">A Spanish version of every notebook is in the <code>es</code> folder.</p>
+<footer><b>Note:</b> personal learning project. Public datasets illustrate the techniques; outputs are not business results.</footer>
+</article>
+</div>
+<script>
+(function(){
+  var h=location.hostname, parts=location.pathname.split('/').filter(Boolean);
+  if(!h.endsWith('github.io')||!parts.length) return;
+  var base='https://github.com/'+h.split('.')[0]+'/'+parts[0]+'/blob/main/';
+  document.querySelectorAll('a[data-nb]').forEach(function(a){a.href=base+a.getAttribute('data-nb').split('/').map(encodeURIComponent).join('/');});
+})();
+const links=[...document.querySelectorAll('nav.toc a')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'0px 0px -70% 0px'});
+document.querySelectorAll('#summary, h2[id]').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
