@@ -2,6 +2,11 @@
 
 ---
 
+#### **To see this repository visualization overview go to**: 
+https://mishagk.github.io/Research-Marketing-Analytics-Approaches/
+
+---
+
 The following repository has the main goal of doing personal exploration of classical and most common used techniques, approaches and models for Marketing applications overall in industry. This uses open public datasets for the use notebooks and in some cases generates simulated datasets for being able to explore new approaches or ideas.
 
 The main goal is to combine an overall understanding of open public datasets, data processing, exploration and analysis , as well as the use of machine learning techniques and models, causal inference and other data science & analytical methods approaches.
